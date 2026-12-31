@@ -1,0 +1,19 @@
+# Compiled classes & build output
+bin/
+target/
+build/
+*.class
+*.jar
+*.war
+*.ear
+
+# Local database config / credentials
+db.connections
+*.properties.local
+.env
+
+# IDE & OS metadata (keep .vscode/settings.json only if intentional)
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
