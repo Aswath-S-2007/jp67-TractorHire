@@ -1,3 +1,5 @@
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -9,14 +11,33 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.ResolverStyle;
+import java.util.Properties;
 import java.util.Scanner;
 
 public class TractorHire{
+    private static Connection getConnection(Properties props) throws java.sql.SQLException {
+        String url = props.getProperty("db.url");
+        String username = props.getProperty("db.username");
+        String password = props.getProperty("db.password");
+
+        if(url == null || username == null || password == null){
+            throw new java.sql.SQLException("Please configure db.url, db.username and db.password in db.connections.");
+        }
+
+        return DriverManager.getConnection(url, username, password);
+    }
     public static void main(String args[]){
         Scanner sc = new Scanner(System.in);
+        Properties props = new Properties();
+        try (FileInputStream fis = new FileInputStream("src/db.connections")) {
+            props.load(fis);
+        } catch (IOException e) {
+            System.out.println("Configuration file db.connections not found.");
+            return;
+        }
         try{
             Class.forName("com.mysql.cj.jdbc.Driver");
-            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/tractorhire_db","root","Passion*6350");
+            Connection con = getConnection(props);
             int choice = 0;
             do{
                 System.out.println("==================== Hiring Log ====================");
